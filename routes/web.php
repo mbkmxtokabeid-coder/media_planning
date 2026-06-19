@@ -108,7 +108,19 @@ Route::middleware(['auth'])->group(function () {
     })->name('dashboard');
 
     // ==========================================
-    // BOARD PLANNING ROUTES
+    // TIKTOK API ROUTES
+    // ==========================================
+    Route::get('/tiktok', [\App\Http\Controllers\TikTokController::class, 'index'])->name('tiktok.index');
+    Route::get('/tiktok/connect', [\App\Http\Controllers\TikTokController::class, 'redirectToTikTok'])->name('tiktok.connect');
+    Route::get('/tiktok/callback', [\App\Http\Controllers\TikTokController::class, 'handleCallback'])->name('tiktok.callback');
+    Route::get('/tiktok/disconnect', [\App\Http\Controllers\TikTokController::class, 'disconnect'])->name('tiktok.disconnect');
+
+    // ==========================================
+    // NOTIFICATIONS ROUTES
+    // ==========================================
+    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+    Route::post('/notifications/read-all', [NotificationController::class, 'markAllAsRead'])->name('notifications.readAll');
+
     // ==========================================
     Route::get('/board-planning', [PlanningController::class, 'index'])->name('board.index');
     Route::post('/board-planning', [PlanningController::class, 'store'])->name('board.store');
@@ -146,16 +158,15 @@ Route::middleware(['auth'])->group(function () {
     // LOGS ACTIVITY (Semua user yang login)
     // ==========================================
     Route::get('/logs', [LogController::class, 'index'])->name('logs.index');
-    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
-    Route::post('/notifications/read-all', [NotificationController::class, 'markAllAsRead'])->name('notifications.readAll');
 
     // ==========================================
     // MONITORING MEDIA SOSIAL (Instagram & TikTok)
     // ==========================================
     Route::get('/instagram', [InstagramController::class, 'index'])->name('instagram.index');
 
-    // Gunakan controller agar variabel $connected, $tiktokProfile, dll tersedia di view
-    Route::get('/tiktok', [TikTokController::class, 'index'])->name('tiktok.index');
+    Route::get('/tiktok', function () {
+        return view('akun.tiktok');
+    })->name('tiktok.index');
 
     // Rute Koneksi TikTok
     Route::get('/tiktok/connect', [TikTokController::class, 'redirectToTikTok'])->name('tiktok.connect');

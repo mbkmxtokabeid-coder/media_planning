@@ -11,6 +11,7 @@
     x-transition:leave-end="opacity-0"
 >
     <div
+     
         @click.outside="showLihatModal = false"
         class="bg-white w-full max-w-5xl max-h-[90vh] rounded-[2.5rem] shadow-2xl flex flex-col overflow-hidden border border-slate-200"
         x-transition:enter="transition ease-out duration-300 transform"

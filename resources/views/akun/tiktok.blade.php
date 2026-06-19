@@ -4,6 +4,7 @@
 
 @section('content')
 @php
+    $connected = $connected ?? false;
     $profile = $tiktokProfile ?? [];
     $displayName = $profile['display_name'] ?? $profile['nickname'] ?? 'TikTok Account';
     $username = $profile['unique_id'] ?? $profile['username'] ?? '@'.preg_replace('/\s+/', '', strtolower($displayName));

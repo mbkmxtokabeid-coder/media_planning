@@ -7,17 +7,22 @@ use Illuminate\Http\Request;
 class NotificationController extends Controller
 {
     /**
-     * Return latest notifications for the authenticated user (JSON).
+     * Display latest notifications for the authenticated user.
      */
-    public function index()
+    public function index(Request $request)
     {
         $user = auth()->user();
         if (!$user) {
             return response()->json([], 401);
         }
 
-        $notifications = $user->notifications()->latest()->take(20)->get();
-        return response()->json($notifications);
+        $notifications = $user->notifications()->latest()->paginate(20);
+
+        if ($request->wantsJson() || $request->ajax()) {
+            return response()->json($notifications);
+        }
+
+        return view('notifications.index', compact('notifications'));
     }
 
     /**
